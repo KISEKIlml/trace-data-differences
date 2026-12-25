@@ -1,0 +1,15 @@
+*
+!/.gitignore
+!/SKILL.md
+!/README.md
+!/trace
+!/scripts/
+!/scripts/*.py
+!/tests/
+!/tests/*.py
+!/references/
+!/references/inputs.md
+!/assets/
+!/assets/dashboard.html
+!/integrations/
+!/integrations/*.py

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+export PYTHONDONTWRITEBYTECODE=1
+skill_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+# Prefer a local interpreter that already has the pinned parser: works offline and in sandboxes.
+if python3 -c 'import sys, sqlglot; sys.exit(sqlglot.__version__ != "30.38.0")' >/dev/null 2>&1; then
+  exec python3 "$skill_dir/scripts/trace.py" "$@"
+fi
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --script "$skill_dir/scripts/trace.py" "$@"
+fi
+echo "trace: 需要 sqlglot==30.38.0（pip install sqlglot==30.38.0）或安装 uv" >&2
+exit 2
